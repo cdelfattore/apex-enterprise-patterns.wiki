@@ -3,11 +3,8 @@ The Domain layer is
 
 # Example
 
-`
-public class Accounts extends fflib_SObjectDomain
-    implements IAccounts
+`public class Accounts extends fflib_SObjectDomain implements IAccounts
 {
-
 	public static IAccounts newInstance(List<Account> recordList)
 	{
 		return (IAccounts) Application.Domain.newInstance(recordList);
