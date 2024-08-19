@@ -1,7 +1,7 @@
 # Introduction
 The Domain layer is
 
-# Example
+# Full example
 
 ```
 /**
