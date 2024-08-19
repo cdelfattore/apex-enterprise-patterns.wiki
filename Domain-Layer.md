@@ -3,9 +3,7 @@ The Domain layer is
 
 # Example
 
-`public class Accounts extends fflib_SObjectDomain implements IAccounts
-{
-
+`public class Accounts extends fflib_SObjectDomain implements IAccounts {
 	/**
 	 * @description Use this method to create a instance of the Accounts class.
 	 * @param recordList 
