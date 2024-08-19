@@ -34,7 +34,8 @@ public class Accounts extends fflib_SObjectDomain
 	}
 
 	/**
-	* @description Use the getRecords method from the fflib_SObjectDomain class to retrieve the Account records that are a part of this domain.
+	* @description Use the getRecords method from the fflib_SObjectDomain class to retrieve
+        *              the Account records that are a part of this domain.
 	* @return  `List<Account>`
 	*/
 	public List<Account> getAccounts()
