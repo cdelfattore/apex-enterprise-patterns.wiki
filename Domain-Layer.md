@@ -3,7 +3,8 @@ The Domain layer is
 
 # Example
 
-`/**
+`
+/**
  * @description Domain class for the Account object.
  * @author cdelfattore
  * @since 2024-05-2024
