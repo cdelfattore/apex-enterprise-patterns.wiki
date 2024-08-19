@@ -1,5 +1,5 @@
 # Introduction
-The Domain layer is
+The Domain layer is a class that represents a standard or custom object. It contains methods that preform actions on the records that belong to the instance of the class.
 
 # Full example
 
