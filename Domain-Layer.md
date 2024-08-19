@@ -2,6 +2,7 @@
 The Domain layer is
 
 # Example
+
 `public class Accounts extends fflib_SObjectDomain
     implements IAccounts
 {
