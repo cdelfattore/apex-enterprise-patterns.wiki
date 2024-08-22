@@ -1,1 +1,1 @@
-A place to provide sample code for the Apex Enterprise Design patterns.
+A place to explain and provide sample code for the Apex Enterprise Design patterns. Currently reviewing this [book](https://www.amazon.com/Salesforce-Platform-Enterprise-Architecture-applications/dp/1804619779). Will provide design guidelines and best practices in this wiki.
