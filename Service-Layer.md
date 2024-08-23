@@ -1,7 +1,7 @@
 # Introduction
 The service layer is meant to provide a layer of separation between the context callers and the set of operations available in the service layer. A context caller could be Apex Triggers, Lightning Web Component Controllers, Rest Services, Batch Apex, Email Handlers, etc. The service layer contains the application's business logic. The implementation of an applications business logic should not be implemented in a context caller, it should be implemented in the service layer. The code in the service layer should not be tied to a specific context caller.
 
-Given the following method apart of a lightning web controller Apex class (improve example in future):
+Given the following method that belongs to a lightning web controller Apex class (improve example in future):
 ```
     @AuraEnabled
     public static List<Account> getAccountList()
@@ -48,7 +48,7 @@ public static List<Account> getAccountList()
      return AccountsService.updateContactsWithAccountName();
 }
 ```
-This example will be improved in the future. The point is to provide an example of removing the logic from a context caller.
+This example will be improved in the future. The point is to provide an example of removing the logic from a context caller. AccountsService is a seperate class that instantiates new instances of the AccountsServiceImpl class, and class methods in the AccountsServiceImpl class.
 
 ## Naming Conventions
 [Service class naming conventions can be found here.](https://github.com/cdelfattore/apex-enterprise-patterns/wiki/Naming-Conventions#service)
