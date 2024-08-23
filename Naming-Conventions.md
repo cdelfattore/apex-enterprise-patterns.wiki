@@ -27,3 +27,10 @@ Method names should ideally relate to or use the terms expressed in the applicat
 * AccountsService.inactivateAccounts
 * OpportunitiesService.changeOwner
 * ProductsService.changeProductFamily
+
+# Method Parameters
+Have the name focus on what the parameter represents. When a Map is the parameter type, a good convention would be to include something about the key and the value of the map in the name, somethingABySomethingB.
+
+### Example
+* Map<Id, Account> accountById;
+* Map<String, Product> productByName;
