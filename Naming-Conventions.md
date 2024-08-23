@@ -29,7 +29,7 @@ Method names should ideally relate to or use the terms expressed in the applicat
 * ProductsService.changeProductFamily
 
 # Method Parameters
-Have the name focus on what the parameter represents. When a Map is the parameter type, a good convention would be to include something about the key and the value of the map in the name, somethingABySomethingB. For sets, keep it simple, accountIds, productNames, etc. A developer can now easily recognize a parameter is a map or a set without either being specified in the name.
+Have the name focus on what the parameter represents. When a Map is the parameter type, a good convention would be to include something about the key and the value of the map in the name, somethingABySomethingB. For sets, keep it simple, accountIds, productNames, etc. With consitent naming, a developer can now easily recognize a parameter is a map or a set without either being specified in the name.
 
 ### Examples
 * Map<Id, Account> accountById;
