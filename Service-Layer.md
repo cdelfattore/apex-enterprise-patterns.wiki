@@ -1,2 +1,2 @@
 # Introduction
-The service layer is meant to provide a layer of separation between the context callers (Apex Triggers, Lightning Web Component Controllers, Rest Services, Batch Apex, Email Handlers, etc.) and the set of operations available in the service layer.
+The service layer is meant to provide a layer of separation between the context callers and the set of operations available in the service layer. A context caller could be Apex Triggers, Lightning Web Component Controllers, Rest Services, Batch Apex, Email Handlers, etc. The service layer contains the application's business logic. The implementation of an applications business logic should not be implemented in a context caller, it should be implemented in the service layer.
