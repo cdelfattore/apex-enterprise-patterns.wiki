@@ -1,7 +1,7 @@
 # Introduction
 The service layer is meant to provide a layer of separation between the context callers and the set of operations available in the service layer. A context caller could be Apex Triggers, Lightning Web Component Controllers, Rest Services, Batch Apex, Email Handlers, etc. The service layer contains the application's business logic. The implementation of an applications business logic should not be implemented in a context caller, it should be implemented in the service layer. The code in the service layer should not be tied to a specific context caller.
 
-Given a Lightning Web Controller (please excuse the non use of a Selector class)
+Given a Lightning Web Controller
 ```
     /**
      * @description
@@ -13,7 +13,7 @@ Given a Lightning Web Controller (please excuse the non use of a Selector class)
     @AuraEnabled
     public static List<Account> getAccountList()
     {
-        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account LIMIT 10];
+        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account ORDER BY LastModifiedDate LIMIT 10];
 
         for (Account account : accountsWithContacts)
         {
