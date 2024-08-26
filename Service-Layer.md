@@ -1,15 +1,23 @@
 # Introduction
-The service layer is meant to provide a layer of separation between the context callers and the set of operations available in the service layer. A context caller could be Apex Triggers, Lightning Web Component Controllers, Rest Services, Batch Apex, Email Handlers, etc. The service layer contains the application's business logic. The implementation of an applications business logic should not be implemented in a context caller, it should be implemented in the service layer. The code in the service layer should not be tied to a specific context caller. 
+The service layer is meant to provide a layer of separation between the context callers and the set of operations available in the service layer. A context caller could be a Apex Trigger, Lightning Web Component Controller, a Rest Service, Batch Apex, an Email Handler, etc. The service layer contains the application's business logic. The implementation of an applications business logic should not be implemented in a context caller, it should be implemented in the service layer. The code in the service layer should not be tied to a specific context caller. 
 
 Each object should have their own set of Service layer classes. Three Apex classes that will represent a single implementation for the service layer. For example, the Apex classes related to the service layer for Account would be AccountsService, AccountsServiceImpl, and IAccountsService.
 
 # Example
 Given the following method that belongs to a lightning web controller Apex class (improve example in future):
 ```
+public with sharing class ContactsByAccountController
+{
+
+    /**
+     * @description Return the last ten accounts that were modified by the current logged in user.
+     * @return  `List<Account>`
+     */
     @AuraEnabled
     public static List<Account> getAccountList()
     {
-        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account ORDER BY LastModifiedDate LIMIT 10];
+        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account
+            WHERE LastModifiedById = :UserInfo.getUserId() ORDER BY LastModifiedDate DESC LIMIT 10];
 
         for (Account account : accountsWithContacts)
         {
@@ -18,9 +26,9 @@ Given the following method that belongs to a lightning web controller Apex class
                 contact.FirstName = Account.Name + ' ' + contact.FirstName;
             }
         }
-
         return accountsWithContacts;
     }
+}
 ```
 
 This controller class should be broken up to separate the logic into a service class and eventually domain and selector classes as well. May look something like the following (selector and domain class to be added in the future):
