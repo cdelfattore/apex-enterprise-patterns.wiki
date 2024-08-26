@@ -48,7 +48,7 @@ public static List<Account> getAccountList()
      return AccountsService.updateContactsWithAccountName();
 }
 ```
-This example will be improved in the future. The point is to provide an example of removing the logic from a context caller. AccountsService is a seperate class that instantiates new instances of the AccountsServiceImpl class, and class methods in the AccountsServiceImpl class.
+This example will be improved in the future. The point is to provide an example of removing the logic from a context caller. In this example the context caller is the lightning web component controller. AccountsService is a separate class that instantiates new instances of the AccountsServiceImpl class, and methods in the AccountsServiceImpl class.
 
 ## Naming Conventions
 [Service class naming conventions can be found here.](https://github.com/cdelfattore/apex-enterprise-patterns/wiki/Naming-Conventions#service)
