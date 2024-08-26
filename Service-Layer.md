@@ -6,18 +6,15 @@ Each object should have their own set of Service layer classes. Three Apex class
 # Example
 Given the following method that belongs to a lightning web controller Apex class (improve example in future):
 ```
-public with sharing class ContactsByAccountController
-{
-
     /**
      * @description Return the last ten accounts that were modified by the current logged in user.
      * @return  `List<Account>`
      */
     @AuraEnabled
-    public static List<Account> getAccountList()
+    public static List<Account> getAccountWithContactsList()
     {
-        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account
-            WHERE LastModifiedById = :UserInfo.getUserId() ORDER BY LastModifiedDate DESC LIMIT 10];
+        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts)
+            FROM Account WHERE LastModifiedById = :UserInfo.getUserId() ORDER BY LastModifiedDate DESC LIMIT 10];
 
         for (Account account : accountsWithContacts)
         {
