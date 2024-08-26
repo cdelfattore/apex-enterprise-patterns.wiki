@@ -3,7 +3,7 @@ The service layer is meant to provide a layer of separation between the context 
 
 Each object should have their own set of Service layer classes. Three Apex classes that will represent a single implementation for the service layer. For example, the Apex classes related to the service layer for Account would be AccountsService, AccountsServiceImpl, and IAccountsService.
 
-## 
+# Example
 Given the following method that belongs to a lightning web controller Apex class (improve example in future):
 ```
     @AuraEnabled
