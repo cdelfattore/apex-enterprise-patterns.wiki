@@ -28,9 +28,9 @@ Given the following method that belongs to a lightning web controller Apex class
 }
 ```
 
-This controller class should be broken up to separate the logic into a service class and eventually domain and selector classes as well. May look something like the following (selector and domain class to be added in the future):
+This controller class should be broken up to separate the logic into a service class and eventually domain and selector classes as well. May look something like the following:
 ```
-public with sharing class AccountsServiceImpl
+public with sharing class AccountsServiceImpl implements IAccountsService
 {
     public List<Account> updateContactsWithAccountName()
     {
@@ -49,6 +49,25 @@ public with sharing class AccountsServiceImpl
     }
 }
 ```
+
+Notice the name of this file is AccountsServiceImpl and that it implements the IAccountsService interface. The class we will use to call methods in the AccountsServiceImpl will be the AccountsService class. See the below example for both additional files:
+
+```
+public with sharing class AccountsService
+{
+    
+    public static List<Account> retrieveAndUpdateContactsByAccounts(Set<Id> userIds, Integer amount)
+    {
+        return service().retrieveAndUpdateContactsByAccounts(userIds, amount);
+    }
+    
+    private static IAccountsService service()
+    {
+        return (IAccountsService) Application.Service.newInstance(IAccountsService.class);
+    }
+}
+```
+
 The lightning web component controller would then call the service method like the following:
 ```
 @AuraEnabled
