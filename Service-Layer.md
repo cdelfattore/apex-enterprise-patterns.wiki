@@ -89,7 +89,7 @@ This example will be improved in the future. The point is to provide an example 
 [Service class naming conventions can be found here.](https://github.com/cdelfattore/apex-enterprise-patterns/wiki/Naming-Conventions#service)
 
 ## Key Point
-* When designing methods on the service layer, consider using list or set parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods.
+* When designing methods on the service layer, consider using list or set parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods. There are exceptions and not all service methods need to accept a set or list of parameters. Instances were it is more complex and costly to bulkified a method should be avoided.
 
 
 ## Inner Classes
