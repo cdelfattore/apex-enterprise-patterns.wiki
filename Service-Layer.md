@@ -65,3 +65,22 @@ This example will be improved in the future. The point is to provide an example 
 * When designing methods on the service layer, consider using list parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods.
 
 ### Example
+See the below Service class, notice a set of userIds is being used. This service class will call the implemented method int he AccountsServiceImpl class.
+```
+public with sharing class AccountsService
+{
+    
+    public static List<Account> retrieveAndUpdateContactsByAccounts(Set<Id> userIds, Integer amount)
+    {
+        return service().retrieveAndUpdateContactsByAccounts(userIds, amount);
+    }
+    
+    private static IAccountsService service()
+    {
+        return (IAccountsService) Application.Service.newInstance(IAccountsService.class);
+    }
+}
+```
+
+## Inner Classes
+Inner classes can occasionally be used to represent parameter data that is only relevant to the service class. When naming an inner class, be sure not to repeat the parent class name. You will have to call the inner class by doing ParentClass.InnerClass anyways, so it's best not to repeat it.
