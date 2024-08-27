@@ -34,7 +34,8 @@ public with sharing class AccountsServiceImpl
 {
     public List<Account> updateContactsWithAccountName()
     {
-        List<Account> accountsWithContacts = [SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account ORDER BY LastModifiedDate DESC LIMIT 10];
+        List<Account> accountsWithContacts = AccountsSelector.newInstance()
+            .selectByLastModifiedIdWithContacts(userIds, amount);
 
         for (Account account : accountsWithContacts)
         {
