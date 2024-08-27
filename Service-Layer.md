@@ -50,7 +50,7 @@ public with sharing class AccountsServiceImpl implements IAccountsService
 }
 ```
 
-Notice the name of this file is AccountsServiceImpl and that it implements the IAccountsService interface. The class we will use to call methods in the AccountsServiceImpl will be the AccountsService class. See the below example for both additional files:
+Notice the name of this file is AccountsServiceImpl and that it implements the IAccountsService interface. The class we will use to call methods in the AccountsServiceImpl will be the AccountsService class. See the below example for both files:
 
 ```
 public with sharing class AccountsService
@@ -65,6 +65,13 @@ public with sharing class AccountsService
     {
         return (IAccountsService) Application.Service.newInstance(IAccountsService.class);
     }
+}
+```
+
+```
+public interface IAccountsService 
+{
+    List<Account> retrieveAndUpdateContactsByAccounts(Set<Id> userIds, Integer amount);
 }
 ```
 
