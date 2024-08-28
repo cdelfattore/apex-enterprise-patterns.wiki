@@ -18,24 +18,25 @@ I prefer using this package to assist with commenting Apex classes and methods. 
 
 Example
 ```
-	/**
-	 * @description Select by the LastModifiedId, OrderByLastModifiedDate Desc, with related Contacts.
-	 * @param userIds 
-	 * @param recordAmount 
-	 * @return  `List<Account>`
-	 */
-	public List<Account> selectByLastModifiedIdWithContacts(Set<Id> userIds, Integer recordAmount)
-	{
-		fflib_QueryFactory accountsQueryFactory = newQueryFactory();
+/**
+* @description Select by the LastModifiedId, OrderByLastModifiedDate Desc, with related Contacts.
+* @param userIds 
+* @param recordAmount 
+* @return  `List<Account>`
+*/
+public List<Account> selectByLastModifiedIdWithContacts(Set<Id> userIds, Integer recordAmount)
+{
+	fflib_QueryFactory accountsQueryFactory = newQueryFactory();
 
-		fflib_QueryFactory contactsQueryFactory = new ContactsSelector().addQueryFactorySubselect(accountsQueryFactory);
+	fflib_QueryFactory contactsQueryFactory = new ContactsSelector()
+                .addQueryFactorySubselect(accountsQueryFactory);
 
-		return (List<Account>) Database.query(
-			accountsQueryFactory
-				.setCondition('LastModifiedById IN :userIds')
-				.setOrdering('LastModifiedDate', fflib_QueryFactory.SortOrder.DESCENDING)
-				.setLimit(recordAmount)
-				.toSOQL()
-		);
-	}
+	return (List<Account>) Database.query(
+		accountsQueryFactory
+			.setCondition('LastModifiedById IN :userIds')
+			.setOrdering('LastModifiedDate', fflib_QueryFactory.SortOrder.DESCENDING)
+			.setLimit(recordAmount)
+			.toSOQL()
+	);
+}
 ```
