@@ -2,7 +2,7 @@
 Topics not necessarily related to Apex Enterprise Design Patterns specifically, but wanted to mention since they are important when working on any project.
 
 # Indentation and brackets
-Although it may seem nitpicky, I believe it is important to consistently use the same style of formatting in apex classes. I prefer the Allman style for brackets and indentation, see below. Although if a majority of the team prefers another style then that can be adopted. The goal is to consistently use the same style so the code looks uniform.
+I believe it is important to consistently use the same style of formatting in apex classes. I prefer the Allman style for brackets and indentation, see below. Although if a majority of the team prefers another style then that can be adopted. The goal is to consistently use the same style so the code looks uniform.
 
 [Allman](https://en.wikipedia.org/wiki/Indentation_style#Allman_style)
 ```
