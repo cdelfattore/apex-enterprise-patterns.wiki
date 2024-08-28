@@ -2,7 +2,6 @@
 Although it may seem nitpicky, I believe it is important to consistently use the same style of formatting in apex classes. I prefer the Allman style for brackets and indentation, see below. Although if a majority of the team prefers another style then that can be adopted. The goal is to consistently use the same style so the code looks uniform.
 
 [Allman](https://en.wikipedia.org/wiki/Indentation_style#Allman_style)
-[Additional Styles](https://en.wikipedia.org/wiki/Indentation_style)
 ```
 while (x == y)
 {
@@ -12,6 +11,7 @@ while (x == y)
 
 final_thing();
 ```
+[Additional Styles](https://en.wikipedia.org/wiki/Indentation_style)
 
 # Commenting Style
 I prefer using this package to assist with commenting Apex classes and methods. It is similar to a Javadoc format. Feature I like with this package is the comment will add the parameters and return type automatically after typing `/*`. Then running the the `ApexDox: Run` command will generate the documentation from the class and method level comments.
