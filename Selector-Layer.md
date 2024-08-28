@@ -38,7 +38,7 @@ public with sharing class AccountsSelector extends fflib_SObjectSelector
 		return new List<Schema.SObjectField> {
 			Account.AnnualRevenue,
 			Account.Description,
-            Account.Id,
+                        Account.Id,
 			Account.Name,
 			Account.Opportunity_Total__c
 		};
