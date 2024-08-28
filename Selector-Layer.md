@@ -15,6 +15,9 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 * Use "selectBy[fieldName]" when creating a method that selects by a specific field.
 * If the select method uses more that one field [do what?]
 
+### Example
+* `selectById()`
+
 # Example
 See below for an example of a selector class that can be used for an account object.
 ```
