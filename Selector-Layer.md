@@ -18,7 +18,7 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 ### Example
 * `selectById()`
 
-# Example
+# Class Example
 See below for an example of a selector class that can be used for an account object.
 ```
 public with sharing class AccountsSelector extends fflib_SObjectSelector
