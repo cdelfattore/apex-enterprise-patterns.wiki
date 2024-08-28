@@ -85,15 +85,15 @@ The lightning web component controller would then call the service method like t
 ```
 This example will be improved in the future. The point is to provide an example of removing the logic from a context caller. In this example the context caller is the lightning web component controller. AccountsService is a separate class that instantiates new instances of the AccountsServiceImpl class, and methods in the AccountsServiceImpl class.
 
-## Naming Conventions
+# Naming Conventions
 [Service class naming conventions can be found here.](https://github.com/cdelfattore/apex-enterprise-patterns/wiki/Naming-Conventions#service)
 
-## Key Point
+# Key Point
 * When designing methods on the service layer, consider using list or set parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods. There are exceptions and not all service methods need to accept a set or list of parameters. Instances were it is more complex and costly to bulkified a method should be avoided.
 
 
-## Inner Classes
+# Inner Classes
 Inner classes can occasionally be used to represent parameter data that is only relevant to the service class. When naming an inner class, be sure not to repeat the parent class name. You will have to reference the inner class by doing ParentClass.InnerClass anyways, so it's best not to repeat it.
 
-## Security
+# Security
 It is best to have all Service classes run in user mode. This can be opted out of if needed. It's best to have the lowest level of permission be the default, use the `with sharing` keywords in the class definition to implement this.
