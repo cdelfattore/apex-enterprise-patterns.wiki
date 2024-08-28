@@ -1,8 +1,19 @@
 ## Introduction
 The Domain layer is a class that represents a standard or custom object. It contains methods that preform actions on the records that belong to the instance of the class.
 
-## Full example
+# Naming Conventions
+## Class
+* Use the plural form of the object name (Accounts, Contacts, Opportunities, etc.) for the class name.
 
+### Examples
+* `Accounts`
+* `Contacts`
+* `Opportunities`
+
+## Methods
+* 
+
+## Full example
 ```
 /**
  * @description Domain class for the Account object.
