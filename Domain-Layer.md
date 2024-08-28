@@ -1,4 +1,4 @@
-## Introduction
+# Introduction
 The Domain layer is a class that represents a standard or custom object. It contains methods that preform actions on the records that belong to the instance of the class.
 
 # Naming Conventions
@@ -13,14 +13,8 @@ The Domain layer is a class that represents a standard or custom object. It cont
 ## Methods
 * 
 
-## Full example
+# Full example
 ```
-/**
- * @description Domain class for the Account object.
- * @author cdelfattore
- * @since 2024-05-2024
- * @group Domain
- */
 public class Accounts extends fflib_SObjectDomain
     implements IAccounts
 {
@@ -66,3 +60,11 @@ public class Accounts extends fflib_SObjectDomain
 	}
 }
 ```
+Interface for the above domain class.
+```
+public interface IAccounts
+{
+    List<Account> getAccounts();
+}
+```
+Additional examples can be found is this repo and at [Apex Enterprise Pattern Github repositories.](https://github.com/apex-enterprise-patterns/fflib-apex-common-samplecode/tree/master/sfdx-source/apex-common-samplecode/main/classes/domains)
