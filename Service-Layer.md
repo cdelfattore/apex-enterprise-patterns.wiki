@@ -124,8 +124,7 @@ Have the name focus on what the parameter represents. When a Map is the paramete
 * Set<Id> accountIds;
 * Set<String> productNames;
 
-## Key Point
-* When designing methods on the service layer, consider using list or set parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods. There are exceptions and not all service methods need to accept a set or list of parameters. Instances were it is more complex and costly to bulkified a method should be avoided.
+When designing methods on the service layer, consider using list or set parameters by default. This will help promote the bulkification of code throughout the application. We want to avoid loops calling the service level methods. There are exceptions and not all service methods need to accept a set or list of parameters. Instances were it is more complex and costly to bulkified a method should be avoided.
 
 
 # Inner Classes
