@@ -1,6 +1,20 @@
 # Introduction
 The selector layer is where all of the SOQL queries are stored for a given object. All standard and custom objects can have a selector class.
 
+# Naming Conventions
+## Class
+* Use the plural form of the object name (Accounts, Contact, Opportunities, etc.).
+* End the class name with the "Selector" suffix.
+
+### Examples
+* AccountsSelector
+* ContactsSelector
+* OpportunitiesSelector
+
+## Methods
+* Use "selectBy[fieldName]" when creating a method that selects by a specific field.
+* If the select method uses more that one field [do what?]
+
 # Example
 See below for an example of a selector class that can be used for an account object.
 ```
