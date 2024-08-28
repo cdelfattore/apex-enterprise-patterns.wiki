@@ -7,9 +7,9 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 * End the class name with the "Selector" suffix.
 
 ### Examples
-* AccountsSelector
-* ContactsSelector
-* OpportunitiesSelector
+* `AccountsSelector`
+* `ContactsSelector`
+* `OpportunitiesSelector`
 
 ## Methods
 * Use "selectBy[fieldName]" when creating a method that selects by a specific field.
