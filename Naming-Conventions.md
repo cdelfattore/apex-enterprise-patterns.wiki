@@ -1,8 +1,26 @@
-# Service
+# Domain
+* 
+*
 
+# Selector
 ## Class
-* End the class name with the Service suffix. This allows developers to find them easily.
-* The actual name of the Service class can be pretty much anything, but is typically a major module or significant object in the application.
+* Use the plural form of the object name (Accounts, Contact, Opportunities, etc.).
+* End the class name with the "Selector" suffix.
+
+### Examples
+* AccountsSelector
+* ContactsSelector
+* OpportunitiesSelector
+
+## Method
+
+
+
+# Service
+## Class
+* End the class name with the "Service" suffix.
+* When creating a service class for an object, use the plural form of the object.
+* The actual name of the service class can be pretty much anything, but is typically a major module or significant object in the application.
 
 ### Bad Examples
 * UtilService
