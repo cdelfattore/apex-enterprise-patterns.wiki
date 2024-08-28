@@ -15,6 +15,7 @@ final_thing();
 
 # Commenting Style
 I prefer using this package to assist with commenting Apex classes and methods. It is similar to a Javadoc format. Feature I like with this package is the comment will add the parameters and return type automatically after typing `/*`. Then running the the `ApexDox: Run` command will generate the documentation from the class and method level comments.
+
 [ApexDox VS Code](https://marketplace.visualstudio.com/items?itemName=PeterWeinberg.apexdox-vs-code)
 
 Example
