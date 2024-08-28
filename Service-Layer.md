@@ -93,4 +93,4 @@ This example will be improved in the future. The point is to provide an example 
 
 
 ## Inner Classes
-Inner classes can occasionally be used to represent parameter data that is only relevant to the service class. When naming an inner class, be sure not to repeat the parent class name. You will have to call the inner class by doing ParentClass.InnerClass anyways, so it's best not to repeat it.
+Inner classes can occasionally be used to represent parameter data that is only relevant to the service class. When naming an inner class, be sure not to repeat the parent class name. You will have to reference the inner class by doing ParentClass.InnerClass anyways, so it's best not to repeat it.
