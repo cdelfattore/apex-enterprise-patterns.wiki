@@ -83,6 +83,19 @@ The lightning web component controller would then call the service method like t
         return AccountsService.retrieveAndUpdateContactsByAccounts(new Set<Id>{UserInfo.getUserId()}, 10);
     }
 ```
+Notice there is a private static method called service() in the AccountsService class. In it, there is a reference to the Application class. The Application class is where you specify what Domain, Selector and Service classes are available in the application. The Application class will use it's respective Factory method in the fflib_Application class. The below code will enable the AccountsService class in the application.
+
+```
+// Configure and create the ServiceFactory for this Application
+public static final fflib_Application.ServiceFactory Service = 
+	new fflib_Application.ServiceFactory( 
+		new Map<Type, Type> {
+				IAccountsService.class => AccountsServiceImpl.class
+				IOpportunitiesService.class => OpportunitiesServiceImpl.class,
+				IInvoicingService.class => InvoicingServiceImpl.class
+			});
+```
+
 This example will be improved in the future. The point is to provide an example of removing the logic from a context caller. In this example the context caller is the lightning web component controller. AccountsService is a separate class that instantiates new instances of the AccountsServiceImpl class, and methods in the AccountsServiceImpl class.
 
 # Naming Conventions
