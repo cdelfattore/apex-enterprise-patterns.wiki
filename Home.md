@@ -4,6 +4,6 @@ Any information from this wiki has been derived from the contents in this book, 
 
 Updated fflib code and code samples can be found directly at the [Apex Enterprise Pattern Github repositories.](https://github.com/apex-enterprise-patterns) Additional code samples will be provided in this repository as well.
 
-Compelete ApexDoc for the fflib-common library can be found [here.](https://cdelfattore.github.io/documentation/fflib-common/index.html)
+Complete ApexDoc documentaiton of classes and their methods for the fflib-common library can be found [here.](https://cdelfattore.github.io/documentation/fflib-common/index.html)
 
 Content is still being added to this wiki, many pages will be blank. Over time I hope this can be a great reference for the Apex Enterprise Design patterns.

@@ -8,15 +8,29 @@ fflib_ISObjectUnitOfWork uow = Application.UnitOfWork.newInstance();
 ```
 
 Use only one unit of work instance throughout the scope of a service method. If multiple service methods are called, pass the unit of work instance as a parameter to other service methods.
-
-[Show example of passing uow as argument]
 ```
+public void parentMethod()
+{
+	fflib_ISObjectUnitOfWork uow = Application.UnitOfWork.newInstance();
+	childMethodA(uow);
+	childMethodB(uow);
+	uow.commitWork();
+}
 
+public void childMethodA(fflib_ISObjectUnitOfWork uow)
+{
+	...
+}
+
+public void childMethodB(fflib_ISObjectUnitOfWork uow)
+{
+	...
+}
 ```
+This is a very basic example. Will likely will be improved in the future.
 
 # Available Methods
-
-Some of the more used methods will be the following:
+These are the most common methods used in the unit of work interface.
 ```
 fflib_ISobjectUnitOfWork.registerNew(...); //Create a new record
 fflib_ISobjectUnitOfWork.registerDirty(...); //Update a record
@@ -24,24 +38,24 @@ fflib_ISobjectUnitOfWork.registerDeleted(...); //Delete a record
 fflib_ISobjectUnitOfWork.commitWork();
 ```
 
-[Complete list of methods in the fflib_ISObjectUnitOfWork interface.](https://cdelfattore.github.io/documentation/fflib-common/fflib_ISObjectUnitOfWork.html)
+A complete list of all the methods available to fflib_ISObjectUnit of work can be found [here](https://cdelfattore.github.io/documentation/fflib-common/fflib_ISObjectUnitOfWork.html). This will also include descriptions.
 
 # Application class
 
-Objects in the application file need to be listed in dependency order. In the below example you can see that Account is first and Opportunity is after. This is because the Opportunity has an AccountId field and depends on the Account object.
+Objects in the application file need to be listed in dependency order. In the below example you can see that account object is listed before the opportunity object. The reasons for this is you can't create an opportunity without having the Id of the account related to it. With unit of work you can create the opportunity and the account in one commitWork() call. The account will be created first and the AccountId on the opportunity will automatically be created.
 ```
-	// Configure and create the UnitOfWorkFactory for this Application
-	public static final fflib_Application.UnitOfWorkFactory UnitOfWork = 
-		new fflib_Application.UnitOfWorkFactory(
-				new List<SObjectType> {
-					Account.SObjectType,
-					Invoice__c.SObjectType,
-					InvoiceLine__c.SObjectType,
-					Opportunity.SObjectType,
-					Product2.SObjectType,
-					PricebookEntry.SObjectType,
-					OpportunityLineItem.SObjectTypeS
-                });
+// Configure and create the UnitOfWorkFactory for this Application
+public static final fflib_Application.UnitOfWorkFactory UnitOfWork = 
+	new fflib_Application.UnitOfWorkFactory(
+			new List<SObjectType> {
+				Account.SObjectType,
+				Invoice__c.SObjectType,
+				InvoiceLine__c.SObjectType,
+				Opportunity.SObjectType,
+				Product2.SObjectType,
+				PricebookEntry.SObjectType,
+				OpportunityLineItem.SObjectType
+			});
 ```
 
 # Full example
