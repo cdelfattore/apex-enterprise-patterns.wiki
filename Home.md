@@ -1,4 +1,4 @@
-A place to explain and provide sample code for the Apex Enterprise Design patterns. Additionally I will provide design guidelines and best practices in this wiki.
+A place to explain design principles and provide sample code for the Apex Enterprise Design patterns. I will also provide Salesforce best practices for Apex code that Apex Enterprise Design patterns may not have covered.
 
 Any information from this wiki has been derived from the contents in this book, [Salesforce Platform Enterprise Architecture Fourth Edition By Andrew Fawcett.](https://www.amazon.com/Salesforce-Platform-Enterprise-Architecture-applications/dp/1804619779) Information includes Apex code samples, Salesforce best practices, apex code best practices, Apex Enterprise Design pattern implementation, and more!
 
