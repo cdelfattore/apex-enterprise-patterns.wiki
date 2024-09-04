@@ -16,6 +16,11 @@ When retrieving records from the domain prefix `get` to the method name. When se
 * `setContactRecordTypeIds(Id recordTypeId)`
 * `calculateOpportunityScore()`
 
+# Virtual Classes
+There are two virtual classes that need to be extended when creating a domain class. The fflib_SObjects class needs to be extended in the apex class and the fflib_ISObject interface needs to be extended in the interface class for the domain class. The below example will go into more detail. More inforation about the virtual class and virtual interface can be found below:
+
+[fflib_SObjects](https://cdelfattore.github.io/documentation/fflib-common/fflib_SObjects.html), [fflib_ISObject](https://cdelfattore.github.io/documentation/fflib-common/fflib_ISObjects.html)
+
 # Creating an instance
 To create an instance of a domain class. Create and call static newInstance methods. I have always called a domain instance variable [objectPluralName]Domain.
 
@@ -34,7 +39,7 @@ See below for a full example of a domain class.
  * @since 2024-05-20
  * @group Domain
  */
-public class Accounts extends fflib_SObjectDomain
+public class Accounts extends fflib_SObjects
     implements IAccounts
 {
 	/**
@@ -117,7 +122,7 @@ Interface for the above domain class. Be sure to include all methods in this int
  * @since 2024-05-22
  * @group Domain
  */
-public interface IAccounts
+public interface IAccounts extends fflib_ISObjects
 {
     List<Account> getAccounts();
     void setContactCount();
