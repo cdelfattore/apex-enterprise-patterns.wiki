@@ -16,7 +16,17 @@ When retrieving records from the domain prefix `get` to the method name. When se
 * `setContactRecordTypeIds(Id recordTypeId)`
 * `calculateOpportunityScore()`
 
+# Creating an instance
+To create an instance of a domain class. Create and call static newInstance methods. I have always called a domain instance variable [objectPluralName]Domain.
+
+```
+IAccounts accountsDomain = Accounts.newInstance(AccountsSelector.newInstance().selectById(accountsId));
+```
+The above method uses a selector method to create an account domain instance. This selector method returns a list of accounts. You can also create a new instance method that uses a set of account ids to create a domain.
+
 # Example
+
+See below for a full example of a domain class.
 ```
 /**
  * @description Domain class for the Account object.
@@ -118,5 +128,7 @@ The above interface will be update periodically, the most up to date version can
 
 # Singleton Instances
 For some domain classes, it is best to represent the object using a singleton instance of the class. RecordType for example. Singleton instance will only ever have one instance in the context of the running process. There is no need to have multiple versions of the class created.
+
+## Singleton Instance
 
 Additional examples can be found is this repo and at [Apex Enterprise Pattern Github repositories.](https://github.com/apex-enterprise-patterns/fflib-apex-common-samplecode/tree/master/sfdx-source/apex-common-samplecode/main/classes/domains)

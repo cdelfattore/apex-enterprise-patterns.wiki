@@ -20,7 +20,7 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 * `selectById()`
 * `selectByIdWithContacts` - This would belong to the AccountsSelector class.
 
-# Creating an Instance
+# Creating an instance
 Calling a selector method can be done by calling the newInstance() method and chaining the method you would like to call like so:
 ```
 List<Account> accountsWithContacts = AccountsSelector.newInstance().selectByLastModifiedIdWithContacts(userIds, amount);
