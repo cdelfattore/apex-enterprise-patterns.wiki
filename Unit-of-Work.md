@@ -27,7 +27,7 @@ public void childMethodB(fflib_ISObjectUnitOfWork uow)
 	...
 }
 ```
-This is a very basic example. Will likely will be improved in the future.
+This is a very basic example. Will likely will be improved in the future. The idea is to think about creating your service methods in a away to that they can be modularized and called by other methods, without doing the same action twice or having the two different methods doing similar things.
 
 # Available Methods
 These are the most common methods used in the unit of work interface.
@@ -42,7 +42,9 @@ A complete list of all the methods available to fflib_ISObjectUnit of work can b
 
 # Application class
 
-Objects in the application file need to be listed in dependency order. In the below example you can see that account object is listed before the opportunity object. The reasons for this is you can't create an opportunity without having the Id of the account related to it. With unit of work you can create the opportunity and the account in one commitWork() call. The account will be created first and the AccountId on the opportunity will automatically be created.
+An Application apex class is needed in order to use the fflib library. In the Application class, the objects that are available to utilize unit of work are added to the UnitOfWork variable (a fflib_Application.UnitOfWorkFactory instance).
+
+The objects need to be added in dependency order. In the below example you can see that account object is listed before the opportunity object. The reasons for this is you can't create an opportunity without having the Id of the account related to it. With unit of work you can create the opportunity and the account in one commitWork() call. The account will be created first and the AccountId on the opportunity will automatically be created.
 ```
 // Configure and create the UnitOfWorkFactory for this Application
 public static final fflib_Application.UnitOfWorkFactory UnitOfWork = 
