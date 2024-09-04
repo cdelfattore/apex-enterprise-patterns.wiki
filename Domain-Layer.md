@@ -17,7 +17,7 @@ When retrieving records from the domain prefix `get` to the method name. When se
 * `calculateOpportunityScore()`
 
 # Virtual Classes
-There are two virtual classes that need to be extended when creating a domain class. The fflib_SObjects class needs to be extended in the apex class and the fflib_ISObject interface needs to be extended in the interface class for the domain class. The below example will go into more detail. More inforation about the virtual class and virtual interface can be found below:
+There are two virtual classes that need to be extended when creating a domain class. The fflib_SObjects class needs to be extended in the apex class and the fflib_ISObject interface needs to be extended in the interface class for the domain class. The below example will go into more detail. More information about the virtual class and virtual interface can be found below:
 
 [fflib_SObjects](https://cdelfattore.github.io/documentation/fflib-common/fflib_SObjects.html), [fflib_ISObject](https://cdelfattore.github.io/documentation/fflib-common/fflib_ISObjects.html)
 
