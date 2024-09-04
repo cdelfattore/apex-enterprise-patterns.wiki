@@ -62,3 +62,4 @@ public static final fflib_Application.UnitOfWorkFactory UnitOfWork =
 Full example of an Application class can be found [here](https://github.com/cdelfattore/apex-enterprise-patterns/blob/master/force-app/main/default/classes/Application.cls).
 
 # Full example
+View the [Service page example](https://github.com/cdelfattore/apex-enterprise-patterns/wiki/Service-Layer#example) in this wiki for a full code example.
