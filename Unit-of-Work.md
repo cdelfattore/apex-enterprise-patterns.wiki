@@ -27,7 +27,7 @@ public void childMethodB(fflib_ISObjectUnitOfWork uow)
 	...
 }
 ```
-This is a very basic example. Will likely will be improved in the future. The idea is to think about creating your service methods in a away to that they can be modularized and called by other methods, without doing the same action twice or having the two different methods doing similar things.
+This is a very basic example. The idea is to think about creating your service methods in a way to that they can be modularized and called by other methods, without doing the same action twice or having the two different methods doing similar things. We want to promote code reuse and eliminate code duplication.
 
 # Available Methods
 These are the most common methods used in the unit of work interface.
@@ -59,5 +59,6 @@ public static final fflib_Application.UnitOfWorkFactory UnitOfWork =
 				OpportunityLineItem.SObjectType
 			});
 ```
+Full example of an Application class can be found [here](https://github.com/cdelfattore/apex-enterprise-patterns/blob/master/force-app/main/default/classes/Application.cls).
 
 # Full example
