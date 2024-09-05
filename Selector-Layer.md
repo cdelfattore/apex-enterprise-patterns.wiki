@@ -18,7 +18,7 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 
 ### Example
 * `selectById()`
-* `selectByIdWithContacts` - This would belong to the AccountsSelector class.
+* `selectByIdWithContacts()` - This would belong to the AccountsSelector class.
 
 # Creating an instance
 Calling a selector method can be done by calling the newInstance() method and chaining the method you would like to call like so:
@@ -61,7 +61,7 @@ public with sharing class AccountsSelector extends fflib_SObjectSelector
 		return new List<Schema.SObjectField> {
 			Account.AnnualRevenue,
 			Account.Description,
-            Account.Id,
+			Account.Id,
 			Account.Name,
 			Account.Opportunity_Total__c
 		};
