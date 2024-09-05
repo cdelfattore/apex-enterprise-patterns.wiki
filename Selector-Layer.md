@@ -66,7 +66,9 @@ You may see some code examples for fflib use the following method to construct a
 fflib_QueryFactory accountsQueryFactory = newQueryFactory();
 fflib_QueryFactory contactsQueryFactory = new ContactsSelector().addQueryFactorySubselect(accountsQueryFactory);
 ```
-This method works perfectly fine. You will see a debug statement saying this method is deprecated. Only problem is if you check the commit description in the Apex Enterprise Pattern public repo, you will see that it is from nine years ago. So, it hasn't been removed yet. Be sure to always double check the [fflib code documentation](https://cdelfattore.github.io/documentation/fflib-common/index.html) and the [Apex Enterprise Pattern public code repo](https://github.com/apex-enterprise-patterns/fflib-apex-common).
+This method works perfectly fine. You will see a debug statement saying this method is deprecated. Only problem is if you check the commit description in the Apex Enterprise Pattern public repo, you will see that it is from nine years ago. So, it hasn't been removed yet, is it really deprecated?
+
+In cases like this be sure to always double check the [fflib code documentation](https://cdelfattore.github.io/documentation/fflib-common/index.html) and the [Apex Enterprise Pattern public source code repo](https://github.com/apex-enterprise-patterns/fflib-apex-common).
 
 # Example
 See below for an example of a selector class that can be used for an account object.
