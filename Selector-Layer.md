@@ -20,8 +20,11 @@ The selector layer is where all of the SOQL queries are stored for a given objec
 * `selectById()`
 * `selectByIdWithContacts()` - This would belong to the AccountsSelector class.
 
+# Virtual Class
+The virtual class that needs to be extended to implement a selector class is [fflib_SObjectSelector](https://cdelfattore.github.io/documentation/fflib-common/fflib_SObjectSelector.html).
+
 # Creating an instance
-Calling a selector method can be done by calling the newInstance() method and chaining the method you would like to call like so:
+Calling a selector method can be done by calling the newInstance() method implemented in the selector class and chaining the method you would like to call like so:
 ```
 List<Account> accountsWithContacts = AccountsSelector.newInstance().selectByLastModifiedIdWithContacts(userIds, amount);
 ```
@@ -30,6 +33,40 @@ The above example is creating a new AccountsSelector instance and setting the re
 ```
 IAccounts accountsDomain = Accounts.newInstance(AccountsSelector.newInstance().selectById(accountIds));
 ```
+
+# Select parent with child records
+In SOQL, you can select a parent record with a list of the child records for that parent in one SOQL call.
+```
+SELECT Id, Name, (SELECT Id, FirstName, LastName FROM Contacts) FROM Account LIMIT 10;
+```
+
+To do this in a selector class using fflib:
+```
+public List<Account> selectByLastModifiedIdWithContacts(Set<Id> userIds, Integer recordAmount)
+{
+	fflib_QueryFactory accountsQueryFactory = newQueryFactory();
+	fflib_QueryFactory contactsQueryFactory = new ContactsSelector().addQueryFactorySubselect(accountsQueryFactory);
+
+	fflib_QueryFactory accountsQueryFactory = newQueryFactory();
+	fflib_QueryFactory contactsQueryFactory = accountsQueryFactory.subselectQuery('Contacts')
+		.selectFields(new ContactsSelector().getSObjectFieldList());
+
+	return (List<Account>) Database.query(
+				accountsQueryFactory
+					.setCondition('LastModifiedById IN :userIds')
+					.setOrdering('LastModifiedDate', fflib_QueryFactory.SortOrder.DESCENDING)
+					.setLimit(recordAmount)
+					.toSOQL()
+		);
+}
+```
+
+You may see some code examples for fflib use the following method to construct a parent/child SOQL query.
+```
+fflib_QueryFactory accountsQueryFactory = newQueryFactory();
+fflib_QueryFactory contactsQueryFactory = new ContactsSelector().addQueryFactorySubselect(accountsQueryFactory);
+```
+This method works perfectly fine. You will see a debug statement saying this method is deprecated. Only problem is if you check the commit description in the Apex Enterprise Pattern public repo, you will see that it is from nine years ago. So, it hasn't been removed yet. Be sure to always double check the [fflib code documentation](https://cdelfattore.github.io/documentation/fflib-common/index.html) and the [Apex Enterprise Pattern public code repo](https://github.com/apex-enterprise-patterns/fflib-apex-common).
 
 # Example
 See below for an example of a selector class that can be used for an account object.
@@ -125,12 +162,22 @@ public with sharing class AccountsSelector extends fflib_SObjectSelector
 	}
 }
 ```
-Most up to date version of this class can be found (here)[].
+Most up to date version of this class can be found (here)[https://github.com/cdelfattore/apex-enterprise-patterns/blob/master/force-app/main/default/classes/AccountsSelector.cls].
 
 The implemented interface
 ```
-
+/**
+ * @description Interface for the Account Selector class.
+ * @author cdelfattore
+ * @since 2024-06-03
+ */
+public interface IAccountsSelector
+{
+    List<Account> selectById(Set<Id> idSet);
+    List<Account> selectByIdWithContacts(Set<Id> accountIds);
+    List<Account> selectByLastModifiedIdWithContacts(Set<Id> userIds, Integer recordAmount);
+}
 ```
-Most up to date version of this interface can be found (here)[].
+Most up to date version of this interface can be found (here)[https://github.com/cdelfattore/apex-enterprise-patterns/blob/master/force-app/main/default/classes/IAccountsSelector.cls].
 
 Additional examples can be found is this repo and at [Apex Enterprise Pattern Github repositories.](https://github.com/apex-enterprise-patterns/fflib-apex-common-samplecode/tree/master/sfdx-source/apex-common-samplecode/main/classes/selectors)
